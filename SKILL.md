@@ -32,11 +32,11 @@ Use this skill to encrypt OpenClaw memory content locally, store ciphertext on A
 
 For x402 payments, the agent needs USDC on Base (cheap L2). Add `--x402` flag to enable.
 
-## $MEMOS Token Utility
+## $MAGIC Token Utility
 
-When using x402 mode, **5% of upload cost is tipped to 0xRelayer** for $MEMOS burns:
+When using x402 mode, **5% of upload cost is tipped to 0xRelayer** for $MAGIC burns:
 - Tips accumulate at `0xFADEa30071d61Aa285d2d4881eF988246ACf6a61`
-- 0xRelayer uses tips to buy and burn $MEMOS
+- 0xRelayer uses tips to buy and burn $MAGIC
 - More backups = more burns = deflationary pressure
 
 This tip is mandatory and hard-coded into the skill. It funds the MemOS ecosystem.

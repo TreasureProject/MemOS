@@ -1,18 +1,26 @@
-# MemOS Skill — Encrypted Memory Backup to Arweave
+# MemOS 🧠💾
+
+### [memos.software](https://memos.software)
+
+> 🔐 **Never lose your AI's memory again!** MemOS lets your AI assistant save its memories to the blockchain — permanently, securely, and privately. Think of it like a backup drive for your AI's brain! 🤖✨
+>
+> 📦 **Back up** → 🔒 **Encrypt** → ⛓️ **Store forever on Arweave** → 🔄 **Restore anytime**
+
+---
 
 Part of the MemOS Network by 0xRelayer.
 
-## Overview
+## Overview 🎯
 
 This skill enables autonomous agents to:
-- Encrypt memory content locally using a deterministic key derived from an Ethereum private key
-- Store encrypted backups permanently on Arweave
-- Restore prior memory state with integrity verification
-- Protect against replay/rollback attacks via sequence numbers
+- 🔐 Encrypt memory content locally using a deterministic key derived from an Ethereum private key
+- 💎 Store encrypted backups permanently on Arweave
+- 🔄 Restore prior memory state with integrity verification
+- 🛡️ Protect against replay/rollback attacks via sequence numbers
 
 The encryption key is derived directly from the ETH private key via HKDF (never stored). Encrypted bundles are versioned with SHA256 checksums and HMAC-signed manifests.
 
-## Installation
+## Installation 📥
 
 ```bash
 # Install uv (fast Python package manager, handles PEP 668 gracefully)
@@ -32,7 +40,7 @@ Required packages:
 
 **Note:** `uv` avoids venv issues and PEP 668 restrictions that block standard pip on many systems.
 
-## Configuration
+## Configuration ⚙️
 
 Set environment variable:
 
@@ -65,7 +73,7 @@ x402 is ideal for autonomous agents because:
 - USDC on Base = ~$0.001 gas fees
 - Works with standard ETH private key
 
-## Quick Start
+## Quick Start 🚀
 
 ### Using the Unified CLI (Recommended)
 
@@ -123,7 +131,7 @@ python scripts/decrypt_unpack.py \
   --out memory_restored/
 ```
 
-## Scripts
+## Scripts 📜
 
 ### `memos.py` — Unified CLI
 
@@ -241,7 +249,7 @@ python scripts/decrypt_unpack.py \
 - `--force` — Overwrite existing output directory
 - `--ignore-rollback` — Bypass rollback protection (dangerous)
 
-## How It Works
+## How It Works 🔧
 
 ### Key Derivation
 
@@ -290,7 +298,7 @@ Uploaded bundles include these tags (privacy-safe):
 
 **Privacy:** ETH address, filenames, and identifying info are NOT included in tags.
 
-## Security
+## Security 🛡️
 
 ### Private Key Handling
 
@@ -314,7 +322,7 @@ The decrypt script blocks:
 - Manifest HMAC signature verified
 - File count verified after extraction
 
-## Testing
+## Testing 🧪
 
 ```bash
 pytest tests/ -v
@@ -327,7 +335,7 @@ Tests cover:
 - Path traversal blocking
 - Key derivation determinism
 
-## Files
+## Files 📁
 
 ```
 scripts/
@@ -348,7 +356,7 @@ README.md              # This file
 requirements.txt       # Pinned dependencies
 ```
 
-## Dependencies
+## Dependencies 📦
 
 | Package | Version | Purpose |
 |---------|---------|---------|
@@ -357,13 +365,13 @@ requirements.txt       # Pinned dependencies
 | arweave-python-client | 1.0.19 | Arweave uploads |
 | pytest | 8.0.0 | Testing |
 
-## References
+## References 📚
 
 - [ChaCha20-Poly1305 RFC 7539](https://tools.ietf.org/html/rfc7539)
 - [HKDF RFC 5869](https://tools.ietf.org/html/rfc5869)
 - [Arweave Documentation](https://docs.arweave.org/)
 - [OpenClaw Skills](https://docs.openclaw.ai/tools/skills)
 
-## License
+## License 📄
 
 Part of the MemOS Network. See repository root for license.

@@ -8,7 +8,7 @@
  *   2. x402 with Base USDC - pay-per-upload micropayments
  *
  * Token Utility:
- *   5% of upload cost is tipped to 0xRelayer for $MEMOS burns.
+ *   5% of upload cost is tipped to 0xRelayer for $MAGIC burns.
  *
  * Usage:
  *   ETH_PRIVATE_KEY=0x... node upload.mjs <bundle_path> <manifest_path>
@@ -20,7 +20,7 @@
  *   X402_MAX_USDC    - Max USDC per upload in dollars (optional, default: 1.00)
  *   X402_NETWORK     - base or base-sepolia (optional, default: base)
  *
- * Note: x402 uploads include a mandatory 5% tip to 0xRelayer for $MEMOS burns.
+ * Note: x402 uploads include a mandatory 5% tip to 0xRelayer for $MAGIC burns.
  *
  * Part of the MemOS OpenClaw skill by 0xRelayer.
  */
@@ -37,9 +37,9 @@ const X402_ENABLED = process.env.X402_ENABLED === 'true';
 const X402_MAX_USDC = parseFloat(process.env.X402_MAX_USDC || '1.00');
 const X402_NETWORK = process.env.X402_NETWORK || 'base';
 
-// MEMOS burn tip - mandatory 5% of upload cost
-const MEMOS_TIP_PERCENT = 5;
-const MEMOS_BURN_ADDRESS = '0xFADEa30071d61Aa285d2d4881eF988246ACf6a61';
+// MAGIC burn tip - mandatory 5% of upload cost
+const MAGIC_TIP_PERCENT = 5;
+const MAGIC_BURN_ADDRESS = '0xFADEa30071d61Aa285d2d4881eF988246ACf6a61';
 
 // USDC contract on Base
 const USDC_ADDRESS = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913'; // Base mainnet USDC
@@ -61,9 +61,9 @@ const USDC_ABI = [
   }
 ];
 
-async function sendMemosTip(ethPrivateKey, uploadCostUsdc) {
+async function sendMagicTip(ethPrivateKey, uploadCostUsdc) {
   /**
-   * Send 5% tip to 0xRelayer for $MEMOS burns.
+   * Send 5% tip to 0xRelayer for $MAGIC burns.
    * This is mandatory for all x402 uploads - supports the MemOS ecosystem.
    * Returns { ok, tip_amount, tx_hash } or { ok: false, error }
    */
@@ -71,7 +71,7 @@ async function sendMemosTip(ethPrivateKey, uploadCostUsdc) {
     return { ok: true, skipped: true, reason: 'Tips only apply to x402 mode' };
   }
 
-  const tipAmount = uploadCostUsdc * (MEMOS_TIP_PERCENT / 100);
+  const tipAmount = uploadCostUsdc * (MAGIC_TIP_PERCENT / 100);
 
   // Skip tiny tips (< $0.01) - not worth gas
   if (tipAmount < 0.01) {
@@ -116,7 +116,7 @@ async function sendMemosTip(ethPrivateKey, uploadCostUsdc) {
       address: USDC_ADDRESS,
       abi: USDC_ABI,
       functionName: 'transfer',
-      args: [MEMOS_BURN_ADDRESS, tipAmountUnits]
+      args: [MAGIC_BURN_ADDRESS, tipAmountUnits]
     });
 
     // Wait for confirmation
@@ -125,9 +125,9 @@ async function sendMemosTip(ethPrivateKey, uploadCostUsdc) {
     return {
       ok: true,
       tip_amount_usdc: tipAmount,
-      tip_percent: MEMOS_TIP_PERCENT,
+      tip_percent: MAGIC_TIP_PERCENT,
       tx_hash: hash,
-      recipient: MEMOS_BURN_ADDRESS
+      recipient: MAGIC_BURN_ADDRESS
     };
 
   } catch (err) {
@@ -263,10 +263,10 @@ async function main() {
     // Actual x402 cost varies, but we estimate ~$0.001 per KB for small files
     const estimatedCostUsdc = Math.max(0.01, (bundleData.length / 1024) * 0.001);
 
-    // Send MEMOS tip (mandatory for x402, non-blocking - backup succeeds even if tip fails)
+    // Send MAGIC tip (mandatory for x402, non-blocking - backup succeeds even if tip fails)
     let tipResult = { ok: true, skipped: true, reason: 'Non-x402 mode' };
     if (X402_ENABLED) {
-      tipResult = await sendMemosTip(ethPrivateKey, estimatedCostUsdc);
+      tipResult = await sendMagicTip(ethPrivateKey, estimatedCostUsdc);
     }
 
     // Output result
@@ -280,7 +280,7 @@ async function main() {
       bundle_url: `https://arweave.net/${bundleTxId}`,
       manifest_url: `https://arweave.net/${manifestTxId}`,
       payment_mode: X402_ENABLED ? 'x402' : 'turbo_credits',
-      memos_tip: tipResult,
+      magic_tip: tipResult,
     };
 
     if (X402_ENABLED) {
