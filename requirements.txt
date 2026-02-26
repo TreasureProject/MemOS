@@ -7,7 +7,7 @@
 # Note: Arweave uploads use Turbo (Node.js) - see scripts/turbo/
 
 eth-account==0.11.3
-cryptography==42.0.5
+cryptography==46.0.5
 
 # Development/Testing dependencies
 pytest==8.0.0
